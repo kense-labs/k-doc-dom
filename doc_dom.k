@@ -1,7 +1,7 @@
 namespace doc_dom;
 import std;
 import .internal.markup;
-fn dom_diagnostic(rc: i64) -> const u8[:] { if rc == 6 { return "missing element"; } if rc == 7 { return "expected one element fragment"; } return markup::message(rc); }
+inline fn dom_diagnostic(rc: i64) -> const u8[:] { if rc == 6 { return "missing element"; } if rc == 7 { return "expected one element fragment"; } return markup::message(rc); }
 // phase 0 document, 1 replacement, 2 composed document. IDs are zero-based preorder.
 fn replace_node(src: const u8[:], id: i64, fragment: const u8[:], limit: i64, out: u8[>..]&, phase: i64&, offset: i64&) -> i64 {
     var nodes: markup::Node[>..] = []; var attrs: markup::Attr[>..] = []; var events: markup::Event[>..] = []; var data = str("");
