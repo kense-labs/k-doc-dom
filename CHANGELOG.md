@@ -2,6 +2,11 @@
 
 All notable changes to `k-doc-dom` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `node_count`, `remove_node`, and `insert_after` to `doc_dom`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

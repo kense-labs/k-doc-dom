@@ -17,4 +17,8 @@ fn main() {
         let ok = if valid { out[..] == want[..] } else { out[..] == "!" && (if !doc { phase == 0 && rc == 5 } else if id > count { phase == 0 && rc == 6 } else if !repl { phase == 1 && rc == 5 } else { phase == 2 && rc == 5 }) };
         law(k, valid, rc == 0, ok); k += 1;
     } } } }
+    var rem = str(""); var ins = str(""); var ph = 0; var of2 = 0;
+    let rrc = doc_dom::remove_node("<r><a/><b/></r>", 1, 3, rem, of2);
+    let irc = doc_dom::insert_after("<r><a/></r>", 1, "<b/>", 3, ins, ph, of2);
+    law(k, true, rrc == 0 && irc == 0, rem == "<r><b/></r>" && ins == "<r><a/><b/></r>" && doc_dom::node_count("<r><a/><b/></r>", 3) == 3);
 }

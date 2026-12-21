@@ -13,5 +13,11 @@ fn main() {
     var extra = str(""); assert(doc_dom::replace_node("<r><t>&#x41;&#65;<![CDATA[😀]]></t></r>", 1, "<n/>", 3, extra, phase, off) == 0);
     assert(doc_dom::replace_node("<r>&bad;</r>", 0, "<n/>", 3, extra, phase, off) == 4);
     assert(doc_dom::replace_node("<r>\xff</r>", 0, "<n/>", 3, extra, phase, off) != 0);
+    assert(doc_dom::node_count("<r><a/><b/></r>", 3) == 3 && doc_dom::node_count("<r>", 3) == -1);
+    var rem = str("");
+    assert(doc_dom::remove_node("<r><a/><b/></r>", 1, 3, rem, off) == 0 && rem == "<r><b/></r>");
+    assert(doc_dom::remove_node("<r><a/></r>", 0, 3, rem, off) == 6);
+    var ins = str("");
+    assert(doc_dom::insert_after("<r><a/></r>", 1, "<b/>", 3, ins, phase, off) == 0 && ins == "<r><a/><b/></r>");
     print("E2E OK");
 }
